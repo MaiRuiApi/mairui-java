@@ -1,12 +1,12 @@
 # mairui (Java)
 
-麦蕊行情 API Java SDK，Maven 坐标 `com.mairui:mairui:1.0.0`。
+麦蕊行情 API Java SDK，Maven 坐标 `io.github.mairuiapi:mairui:1.0.0`。
 
 ## 依赖
 
 ```xml
 <dependency>
-    <groupId>com.mairui</groupId>
+    <groupId>io.github.mairuiapi</groupId>
     <artifactId>mairui</artifactId>
     <version>1.0.0</version>
 </dependency>

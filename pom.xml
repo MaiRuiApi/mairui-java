@@ -4,13 +4,38 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.mairui</groupId>
+    <!-- 坐标变更（2026-07-27）：com.mairui -> io.github.mairuiapi（Central Portal 已验证命名空间） -->
+    <groupId>io.github.mairuiapi</groupId>
     <artifactId>mairui</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
     <name>mairui</name>
-    <description>MaiRui stock API Java SDK</description>
+    <description>MaiRui stock API Java SDK (Maven Central: io.github.mairuiapi:mairui)</description>
+    <url>https://github.com/MaiRuiApi/mairui-java</url>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <name>MaiRuiApi</name>
+            <email>sdk@mairuiapi.com</email>
+            <organization>MaiRuiApi</organization>
+            <organizationUrl>https://mairuiapi.com</organizationUrl>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:https://github.com/MaiRuiApi/mairui-java.git</connection>
+        <developerConnection>scm:git:https://github.com/MaiRuiApi/mairui-java.git</developerConnection>
+        <url>https://github.com/MaiRuiApi/mairui-java</url>
+    </scm>
 
     <properties>
         <maven.compiler.source>11</maven.compiler.source>
@@ -30,4 +55,76 @@
             <version>2.11.0</version>
         </dependency>
     </dependencies>
+
+    <build>
+        <plugins>
+            <!-- 源码 jar（Central 强制） -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Javadoc jar（Central 强制；失败不阻断构建） -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.11.2</version>
+                <configuration>
+                    <failOnError>false</failOnError>
+                    <doclint>none</doclint>
+                    <source>11</source>
+                    <release>11</release>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- GPG 签名（Central 强制，与本地无口令密钥配对） -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-gpg-plugin</artifactId>
+                <version>3.2.7</version>
+                <executions>
+                    <execution>
+                        <id>sign-artifacts</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>sign</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <gpg.executable>gpg</gpg.executable>
+                    <gpg.passphrase></gpg.passphrase>
+                </configuration>
+            </plugin>
+
+            <!-- Central Portal 发布插件（取代旧 OSSRH distributionManagement） -->
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>0.11.0</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <publishingServerId>central</publishingServerId>
+                    <tokenAuth>true</tokenAuth>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>
