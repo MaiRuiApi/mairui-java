@@ -1,5 +1,8 @@
 # mairui (Java)
 
+完整接口字段说明见 [API.md](./API.md)（含沪深数据中心 / 基金 / 量化因子）。方法对照见 [API_METHOD_MAP.md](./API_METHOD_MAP.md)。
+
+
 麦蕊行情 API Java SDK，Maven 坐标 `io.github.mairuiapi:mairui:1.0.0`。
 
 ## 依赖
