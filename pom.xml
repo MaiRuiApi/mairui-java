@@ -116,8 +116,7 @@
                             </execution>
                         </executions>
                         <configuration>
-                            <gpg.executable>gpg</gpg.executable>
-                            <gpg.passphrase></gpg.passphrase>
+                            <executable>C:\Program Files (x86)\gnupg\bin\gpg.exe</executable>
                         </configuration>
                     </plugin>
                     <plugin>
@@ -127,7 +126,7 @@
                         <extensions>true</extensions>
                         <configuration>
                             <publishingServerId>central</publishingServerId>
-                            <tokenAuth>true</tokenAuth>
+                            <autoPublish>true</autoPublish>
                         </configuration>
                     </plugin>
                 </plugins>
