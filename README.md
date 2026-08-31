@@ -3,7 +3,7 @@
 完整接口字段说明见 [API.md](./API.md)（含沪深数据中心 / 基金 / 量化因子）。方法对照见 [API_METHOD_MAP.md](./API_METHOD_MAP.md)。
 
 
-麦蕊行情 API Java SDK，Maven 坐标 `io.github.mairuiapi:mairui:1.0.0`。
+麦蕊行情 API Java SDK，Maven 坐标 `io.github.mairuiapi:mairui:1.2.1`。
 
 ## 依赖
 
@@ -11,9 +11,11 @@
 <dependency>
     <groupId>io.github.mairuiapi</groupId>
     <artifactId>mairui</artifactId>
-    <version>1.0.0</version>
+    <version>1.2.1</version>
 </dependency>
 ```
+
+> **1.2.1 紧急修复**：勿再使用 1.2.0。旧版硬编码 `Accept-Encoding` 会导致 OkHttp 不解压 gzip，返回乱码。
 
 ## 快速开始
 

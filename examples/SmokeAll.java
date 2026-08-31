@@ -4,7 +4,7 @@ import java.util.*;
 public class SmokeAll {
   static class Row { String name; boolean ok; boolean empty; int n; String err; long ms; }
   static final Gson G = new Gson();
-  static final String LIC = System.getenv().getOrDefault("MAIRUI_LICENCE", "EE9059F4-B601-4F0A-B64D-DEE2BD64822C");
+  static final String LIC = System.getenv().getOrDefault("MAIRUI_LICENCE", "EE9059F4-1985-4F0A-B64D-DEE2BD64827C");
   static List<Row> results = new ArrayList<>();
   static void run(String name, Callable0 fn) {
     long t0 = System.currentTimeMillis();

@@ -75,13 +75,13 @@ public class HttpTransport {
 
         IOException lastIo = null;
         for (int attempt = 0; attempt <= maxRetries; attempt++) {
+            // 勿手动设置 Accept-Encoding：OkHttp 仅在未显式声明时才会自动加 gzip 并透明解压；
+            // 手动声明会导致 body 仍为 gzip 二进制，按 UTF-8 解码即「乱码」。
             Request request = new Request.Builder()
                     .url(url)
                     .get()
                     .header("User-Agent", DEFAULT_UA)
                     .header("Accept", "application/json, text/plain, */*")
-                    .header("Accept-Encoding", "gzip, deflate")
-                    .header("Connection", "keep-alive")
                     .build();
             try (Response resp = client.newCall(request).execute()) {
                 int status = resp.code();

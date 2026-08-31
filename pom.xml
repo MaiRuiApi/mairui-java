@@ -7,7 +7,7 @@
     <!-- 坐标变更（2026-07-27）：com.mairui -> io.github.mairuiapi（Central Portal 已验证命名空间） -->
     <groupId>io.github.mairuiapi</groupId>
     <artifactId>mairui</artifactId>
-    <version>1.2.0</version>
+    <version>1.2.1</version>
     <packaging>jar</packaging>
 
     <name>mairui</name>
