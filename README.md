@@ -32,6 +32,10 @@ Object rt = api.stockRealTime("000001");
 api.close();
 ```
 
+## 全接口 Demo
+
+见 [`demo/full_api/`](./demo/full_api/)：串行调阅全部公开方法（约 200+），证书仅读环境变量 `MAIRUI_LICENCE`。官网亦可下载同名 zip。
+
 ## Python ↔ Java 方法对照
 
 | Python | Java (camelCase) |
