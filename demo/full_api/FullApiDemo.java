@@ -7,8 +7,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** 麦蕊 Java SDK 全接口调阅 Demo。证书：环境变量 MAIRUI_LICENCE */
+/** 麦蕊 Java SDK 全接口调阅 Demo。请填写你自己的证书。 */
 public class FullApiDemo {
+    /** 请填写你自己的证书 UUID（也可改用环境变量 MAIRUI_LICENCE）。切勿提交真实证书到公开仓库。 */
+    static final String LICENCE = "";
     static final Set<String> ALLOW_SKIP = Set.of("stock_vip_history");
     static final Gson GSON = new Gson();
     static final boolean QUIET = "1".equals(System.getenv("MAIRUI_DEMO_QUIET"))
@@ -49,12 +51,13 @@ public class FullApiDemo {
     }
 
     public static void main(String[] args) {
-        String lic = System.getenv("MAIRUI_LICENCE");
-        if (lic == null || lic.trim().isEmpty()) {
-            System.err.println("请设置环境变量 MAIRUI_LICENCE=你的证书UUID");
+        String env = System.getenv("MAIRUI_LICENCE");
+        String lic = (env != null && !env.trim().isEmpty()) ? env.trim() : LICENCE.trim();
+        if (lic.isEmpty()) {
+            System.err.println("请填写证书：设置环境变量 MAIRUI_LICENCE，或编辑本文件顶部 LICENCE = \"你的证书UUID\"");
             System.exit(1);
         }
-        MairuiClient api = new MairuiClient(lic.trim());
+        MairuiClient api = new MairuiClient(lic);
         try {
         run("stock_list", () -> api.stockList());
         run("new_stock_calendar", () -> api.newStockCalendar());
